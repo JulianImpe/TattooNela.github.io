@@ -78,6 +78,202 @@
          transform: scale(1.1);
      }
  }
+ /* CORRECCIONES PARA MOBILE - CARRUSEL DE OBRAS */
+
+/* Ajustes generales para el carrusel de obras */
+.my-obras .swiper {
+    overflow: visible;
+    padding: 0 20px; /* Añadido padding lateral */
+}
+
+.obra-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    gap: 1rem;
+    pointer-events: auto;
+}
+
+.obra-container img {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+/* MOBILE TABLETS (768px y menos) */
+@media (max-width: 768px) {
+    .my-obras {
+        padding: 1rem;
+        margin-top: 3rem;
+    }
+
+    .my-obras .swiper {
+        padding: 0 10px;
+    }
+
+    .obra-container img {
+        height: 400px; /* Reducido de 600px */
+    }
+
+    .ficha-tecnica h4 {
+        font-size: 1rem;
+    }
+
+    .ficha-tecnica p {
+        font-size: 0.8rem;
+    }
+
+    .obra-overlay {
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+    }
+
+    .nuevo-tag {
+        font-size: 0.5rem;
+        padding: 1px 4px;
+        right: -10px;
+    }
+
+    /* Ajustar botones de navegación */
+    .my-obras .swiper-button-prev,
+    .my-obras .swiper-button-next {
+        width: 35px;
+        height: 35px;
+    }
+
+    .my-obras .swiper-button-prev::after,
+    .my-obras .swiper-button-next::after {
+        width: 30px;
+        height: 30px;
+        background-size: 20px;
+    }
+
+    .auspicios {
+        width: 150px;
+        height: 75px;
+        margin: 0.8rem auto;
+    }
+}
+
+/* MOBILE PEQUEÑO (480px y menos) */
+@media (max-width: 480px) {
+    .my-obras {
+        margin-top: 2rem;
+        padding: 1rem 0.5rem;
+    }
+
+    .my-obras h2 {
+        font-size: 1.4rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .nuevo-tag-fijo {
+        font-size: 0.7rem;
+        padding: 0.3rem 0.5rem;
+        top: 5px;
+        max-width: 40%;
+    }
+
+    .obra-container img {
+        height: 350px; /* Más pequeño en móviles chicos */
+    }
+
+    .obra-overlay {
+        font-size: 1rem;
+        letter-spacing: 1px;
+        padding: 0.6rem 1.5rem;
+    }
+
+    /* Reducir tamaño de ficha técnica */
+    .obra-info {
+        padding: 1.5rem 1rem 1rem;
+    }
+
+    .ficha-tecnica h4 {
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .ficha-tecnica p {
+        font-size: 0.75rem;
+        margin-bottom: 0.2rem;
+    }
+
+    .auspicios {
+        width: 120px;
+        height: 60px;
+        margin: 0.5rem auto;
+    }
+
+    /* Botones de navegación más pequeños */
+    .my-obras .swiper-button-prev,
+    .my-obras .swiper-button-next {
+        width: 30px;
+        height: 30px;
+    }
+
+    .my-obras .swiper-button-prev::after,
+    .my-obras .swiper-button-next::after {
+        width: 25px;
+        height: 25px;
+        background-size: 18px;
+    }
+}
+
+/* MOBILE MUY PEQUEÑO (menos de 360px) */
+@media (max-width: 359px) {
+    .obra-container img {
+        height: 300px;
+    }
+
+    .nuevo-tag-fijo {
+        font-size: 0.6rem;
+        padding: 0.2rem 0.4rem;
+        top: 10px;
+    }
+
+    .obra-overlay {
+        font-size: 0.9rem;
+        padding: 0.5rem 1rem;
+    }
+
+    .my-obras .swiper-button-prev,
+    .my-obras .swiper-button-next {
+        width: 28px;
+        height: 28px;
+    }
+
+    .ficha-tecnica h4 {
+        font-size: 0.85rem;
+    }
+
+    .ficha-tecnica p {
+        font-size: 0.7rem;
+    }
+}
+
+/* Mejorar interacción táctil del overlay en mobile */
+@media (hover: none) and (pointer: coarse) {
+    .obra-overlay {
+        opacity: 0.4; /* Semi-visible en mobile */
+    }
+
+    .obra-container:active .obra-overlay {
+        opacity: 1; /* Visible al tocar */
+    }
+
+    /* Asegurar que el overlay sea clickeable en mobile */
+    .swiper-slide .obra-container {
+        pointer-events: auto;
+    }
+}
 
  .nuevo-tag-fijo {
      position: absolute;

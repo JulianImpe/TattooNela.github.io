@@ -4,19 +4,19 @@ darkToggleBtn.addEventListener('click', () => {
 });
 
 
-// Swiper para "Mis obras" (nueva sección)
+// Swiper para "Mis obras" - VERSIÓN MEJORADA PARA MOBILE
 const swiperObras = new Swiper('.my-obras .swiper', {
     slidesPerView: 1,
-    spaceBetween: 30,
+    spaceBetween: 20,
     loop: true,
     centeredSlides: true,
     effect: 'coverflow',
     coverflowEffect: {
-        rotate: 30,
+        rotate: 20, // Reducido para menos distorsión
         stretch: 0,
         depth: 100,
         modifier: 1,
-        slideShadows: true,
+        slideShadows: false, // Desactivado para mejor rendimiento
     },
     pagination: {
         el: '.my-obras .swiper-pagination',
@@ -37,25 +37,61 @@ const swiperObras = new Swiper('.my-obras .swiper', {
         }
     },
     breakpoints: {
-        300: {
+        // Móviles muy pequeños (320px - 499px)
+        320: {
             slidesPerView: 1,
-            centeredSlides: true
+            spaceBetween: 15,
+            centeredSlides: true,
+            effect: 'slide', // Efecto simple para mejor rendimiento
+            coverflowEffect: {
+                rotate: 0,
+                stretch: 0,
+                depth: 0,
+                modifier: 1,
+                slideShadows: false,
+            }
         },
-        400: {
-            slidesPerView: 1,
-            centeredSlides: true
-        },
+        // Móviles (500px - 767px)
         500: {
-            slidesPerView: 2,
-            centeredSlides: true
+            slidesPerView: 1,
+            spaceBetween: 20,
+            centeredSlides: true,
+            effect: 'coverflow',
+            coverflowEffect: {
+                rotate: 15,
+                stretch: 0,
+                depth: 80,
+                modifier: 1,
+                slideShadows: false,
+            }
         },
+        // Tablets (768px - 1023px)
         768: {
-            slidesPerView: 3,
-            centeredSlides: true
+            slidesPerView: 2,
+            spaceBetween: 25,
+            centeredSlides: true,
+            effect: 'coverflow',
+            coverflowEffect: {
+                rotate: 20,
+                stretch: 0,
+                depth: 100,
+                modifier: 1,
+                slideShadows: false,
+            }
         },
+        // Desktop (1024px+)
         1024: {
             slidesPerView: 3,
-            centeredSlides: true
+            spaceBetween: 30,
+            centeredSlides: true,
+            effect: 'coverflow',
+            coverflowEffect: {
+                rotate: 30,
+                stretch: 0,
+                depth: 100,
+                modifier: 1,
+                slideShadows: true,
+            }
         }
     }
 });
